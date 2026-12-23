@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Lab Proxmox UrbanStyle</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Une infrastructure d'entreprise sur Proxmox VE : schéma réseau interactif, étapes, captures, tests et dépannage.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%23c2185b'/%3E%3Cpath d='M4 3v6a4 4 0 0 0 8 0V3' fill='none' stroke='%23fff' stroke-width='2.4'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="site/style.css">
+</head>
+<body>
+<header class="band hero">
+  <div class="wrap">
+    <h1>Une infrastructure d'entreprise sur Proxmox</h1>
+    <p class="intro">Je présente ici mon lab : huit machines virtuelles pour les 200 salariés d'UrbanStyle, une entreprise fictive. Clique sur une machine pour voir son rôle, puis éteins-la pour voir ce qui se passe.</p>
+    <div class="lab">
+      <div class="map" id="map">
+        <div class="chain" id="chain"></div>
+        <div class="host">
+          <button class="hosthead" id="n-pve" data-id="pve" type="button"><b>Serveur Proxmox</b><span>192.168.255.253</span></button>
+          <div class="bridge">vmbr0, le switch virtuel</div>
+          <div class="vms" id="vms"></div>
+        </div>
+      </div>
+      <section class="panel" id="panel" aria-live="polite" aria-label="Détail de la machine"></section>
+    </div>
+  </div>
+</header>
+
+<nav class="band links" aria-label="Sections">
+  <div class="wrap scroll"><a href="#etapes">Étapes</a><a href="#tests">Tests</a><a href="#depannage">Dépannage</a><a href="#budget">Budget</a><a href="#suite">Améliorations</a><a href="https://github.com/Nonoriix/proxmox-urbanstyle-lab">Code sur GitHub</a></div>
+</nav>
+
+<main>
+  <section class="band" id="etapes"><div class="wrap">
+    <div class="head"><h2>Je monte le lab en six étapes</h2><button type="button" id="all" class="ghost">Tout déplier</button></div>
+    <p class="lead">Je crée le domaine avant d'y joindre les serveurs, et le DNS avant d'ouvrir l'intranet par son nom.</p>
+    <div id="steps"></div>
+  </div></section>
+
+  <section class="band dark" id="tests"><div class="wrap">
+    <h2>Ce que je peux prouver, et ce qu'il me reste à vérifier</h2>
+    <div class="filters" role="group" aria-label="Filtrer les tests" id="filters"></div>
+    <ul class="tests" id="testlist"></ul>
+  </div></section>
+
+  <section class="band" id="depannage"><div class="wrap">
+    <h2>Quel est le symptôme ?</h2>
+    <p class="lead">Choisis ce que tu vois à l'écran : je donne la cause et ma correction.</p>
+    <div class="trouble"><div class="symptoms" id="symptoms" role="group" aria-label="Symptômes"></div><section id="fix" class="fix" aria-live="polite"></section></div>
+  </div></section>
+
+  <section class="band rose" id="budget"><div class="wrap split">
+    <div><h2>117 802 € HT pour une installation réelle</h2>
+    <p>J'ai chiffré le projet pour 200 salariés, hors achat des postes, avec des prix relevés en ligne le 21 décembre 2026. S'y ajoutent 1 531 € HT par an.</p>
+    <p>Le câblage représente à lui seul 31 500 €, car je suis partie d'un bâtiment sans prises réseau.</p></div>
+    <div id="bars" class="bars"></div>
+  </div></section>
+
+  <section class="band" id="suite"><div class="wrap">
+    <h2>Ce que j'améliorerais en production</h2>
+    <dl class="next">
+      <div><dt>Un second hôte Proxmox</dt><dd>Aujourd'hui, si le serveur physique tombe, tout s'arrête.</dd></div>
+      <div><dt>Une sauvegarde 3-2-1</dt><dd>La sauvegarde actuelle reste sur le même hôte.</dd></div>
+      <div><dt>Un certificat reconnu</dt><dd>Je le ferais émettre par une autorité interne (AD CS), sans avertissement du navigateur.</dd></div>
+      <div><dt>Un vrai pare-feu</dt><dd>Je mettrais OPNsense ou pfSense à la place du partage de connexion Windows.</dd></div>
+      <div><dt>Le verrouillage des comptes</dt><dd>La politique du domaine ne bloque pas encore les essais répétés.</dd></div>
+      <div><dt>Le pare-feu de SRV-WEB</dt><dd>J'activerais ufw et je n'ouvrirais que les ports utiles.</dd></div>
+    </dl>
+  </div></section>
+</main>
+
+<footer class="band dark"><div class="wrap foot">
+  <p>Lab issu d'un projet de groupe, réalisé en décembre 2026 pendant ma formation d'administratrice systèmes et réseaux chez DesCodeuses.</p>
+  <p><a href="https://github.com/Nonoriix">Mon profil GitHub</a> · <a href="https://github.com/Nonoriix/wds-windows11-deployment-lab">Mon lab WDS</a></p>
+</div></footer>
+
+<dialog id="box" aria-label="Capture agrandie">
+  <div class="boxbar"><p id="cap"></p><button type="button" id="close">Fermer</button></div>
+  <div class="boximg"><img id="big" alt=""></div>
+  <div class="boxnav"><button type="button" id="prev">Précédente</button><span id="count"></span><button type="button" id="next">Suivante</button></div>
+</dialog>
+<script src="site/app.js"></script>
+</body>
+</html>

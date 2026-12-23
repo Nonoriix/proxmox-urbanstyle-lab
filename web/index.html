@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Intranet UrbanStyle</title>
+<style>
+  :root{--rose:#c2185b;--rose-clair:#fce4ec;--noir:#1a1a1a;--gris:#f4f4f6;--texte:#444}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",Arial,sans-serif;background:var(--gris);color:var(--noir);line-height:1.5}
+  header{background:#fff;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;padding:14px 40px;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+  header img{height:56px;width:auto}
+  nav a{color:var(--noir);text-decoration:none;font-weight:600;margin-left:24px;font-size:.95rem}
+  nav a:hover{color:var(--rose)}
+  .hero{background:linear-gradient(120deg,var(--noir) 0%,#3a0d1f 55%,var(--rose) 100%);color:#fff;padding:56px 40px}
+  .hero h1{margin:0 0 8px;font-size:2.2rem}
+  .hero p{margin:0;max-width:640px;opacity:.9}
+  .date{display:inline-block;margin-top:18px;background:rgba(255,255,255,.15);padding:6px 14px;border-radius:20px;font-size:.9rem}
+  main{max-width:1100px;margin:-28px auto 0;padding:0 24px 40px}
+  .acces{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+  .tuile{background:#fff;border-radius:12px;padding:20px;box-shadow:0 4px 14px rgba(0,0,0,.07);border-top:4px solid var(--rose)}
+  .tuile h3{margin:6px 0 6px;font-size:1.05rem}
+  .tuile p{margin:0;color:var(--texte);font-size:.92rem}
+  .icone{font-size:1.6rem}
+  section{background:#fff;border-radius:12px;padding:28px 32px;margin-top:24px;box-shadow:0 4px 14px rgba(0,0,0,.05)}
+  h2{margin:0 0 16px;font-size:1.35rem}
+  h2::after{content:"";display:block;width:48px;height:4px;background:var(--rose);border-radius:2px;margin-top:6px}
+  .chiffres{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:16px;margin-top:20px}
+  .chiffre{background:var(--rose-clair);border-radius:10px;padding:16px;text-align:center}
+  .chiffre b{display:block;font-size:1.8rem;color:var(--rose)}
+  .actus{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+  .actu{border-left:4px solid var(--rose);padding:4px 0 4px 16px}
+  .actu small{color:var(--rose);font-weight:700;text-transform:uppercase;font-size:.75rem;letter-spacing:.05em}
+  .actu h3{margin:4px 0;font-size:1.02rem}
+  .actu p{margin:0;color:var(--texte);font-size:.92rem}
+  footer{background:var(--noir);color:#bbb;text-align:center;padding:20px;font-size:.85rem}
+  footer b{color:#fff}
+</style>
+</head>
+<body>
+<header>
+  <img src="logo.png" alt="Logo UrbanStyle">
+  <nav>
+    <a href="#entreprise">L'entreprise</a>
+    <a href="#actualites">Actualités</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+<div class="hero">
+  <h1>Bienvenue sur l'intranet</h1>
+  <p>Le portail interne des collaborateurs UrbanStyle : informations, actualités et accès aux outils de l'entreprise.</p>
+  <span class="date" id="date"></span>
+</div>
+<main>
+  <div class="acces">
+    <div class="tuile"><div class="icone">&#128272;</div><h3>Compte du domaine</h3><p>Connectez-vous sur tous les postes avec votre identifiant urbanstyle.lan.</p></div>
+    <div class="tuile"><div class="icone">&#128193;</div><h3>Dépôt de fichiers</h3><p>Échangez vos documents en toute sécurité via le serveur FTP chiffré (TLS).</p></div>
+    <div class="tuile"><div class="icone">&#128421;</div><h3>Postes de travail</h3><p>Installation automatisée des postes Windows 10 par le service informatique.</p></div>
+    <div class="tuile"><div class="icone">&#128737;</div><h3>Sécurité</h3><p>Site interne en HTTPS : vos échanges avec l'intranet sont chiffrés.</p></div>
+  </div>
+  <section id="entreprise">
+    <h2>L'entreprise</h2>
+    <p>UrbanStyle conçoit et distribue des collections de prêt-à-porter urbain. Notre ambition : proposer une mode accessible, créative et ancrée dans la ville.</p>
+    <div class="chiffres">
+      <div class="chiffre"><b>200</b>collaborateurs</div>
+      <div class="chiffre"><b>4</b>collections par an</div>
+      <div class="chiffre"><b>1</b>réseau unifié</div>
+    </div>
+  </section>
+  <section id="actualites">
+    <h2>Actualités</h2>
+    <div class="actus">
+      <div class="actu"><small>Collection</small><h3>La collection printemps arrive</h3><p>Les visuels de la nouvelle collection sont disponibles dans l'espace de dépôt sécurisé.</p></div>
+      <div class="actu"><small>Informatique</small><h3>Nouvelle infrastructure</h3><p>Le système d'information a été modernisé : serveurs virtualisés, annuaire centralisé et sauvegardes.</p></div>
+      <div class="actu"><small>Vie interne</small><h3>Un compte unique</h3><p>Chaque collaborateur dispose désormais d'un seul identifiant pour l'ensemble des postes.</p></div>
+    </div>
+  </section>
+  <section id="contact">
+    <h2>Contact</h2>
+    <p>Une question, un problème de connexion ou de poste ? Rapprochez-vous du <b>service informatique</b>, qui assure le support de l'ensemble des collaborateurs.</p>
+  </section>
+</main>
+<footer>© <span id="annee"></span> <b>UrbanStyle</b> — Intranet accessible uniquement depuis le réseau de l'entreprise</footer>
+<script>
+  var d = new Date();
+  document.getElementById("date").textContent = d.toLocaleDateString("fr-FR", {weekday:"long", day:"numeric", month:"long", year:"numeric"});
+  document.getElementById("annee").textContent = d.getFullYear();
+</script>
+</body>
+</html>

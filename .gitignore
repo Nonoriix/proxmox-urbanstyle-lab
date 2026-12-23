@@ -1,0 +1,14 @@
+# Secrets et clés
+*.key
+*.pem
+*.pfx
+.env
+# Fichiers de réponse Windows : ils contiennent des mots de passe
+*nattend*.xml
+# Liste complète des comptes (seul un extrait est publié)
+Personnel_*_complet.csv
+# Images disque
+*.iso
+*.wim
+*.qcow2
+*.vma.zst
