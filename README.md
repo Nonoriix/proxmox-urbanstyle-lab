@@ -19,6 +19,8 @@
 
 <p align="center"><a href="https://nonoriix.github.io/proxmox-urbanstyle-lab/"><b>Voir le site interactif du lab</b></a></p>
 
+**En bref.** Dans ce lab, je construis l'infrastructure d'UrbanStyle, une entreprise fictive de 200 salariés, sur un seul serveur Proxmox VE. J'y présente un domaine Active Directory redondant, le déploiement des postes par le réseau, deux serveurs de fichiers, un intranet en HTTPS et un FTP chiffré. Chaque étape est expliquée avec ses commandes, ses captures, ses tests et les pannes rencontrées.
+
 > **English summary** – Lab: a complete infrastructure for a fictional 200-employee company, running as eight VMs on one Proxmox VE host. It covers a redundant Active Directory domain (DNS, DHCP failover), GPOs, WDS/PXE deployment, DFS file servers and an Ubuntu server (HTTPS intranet, FTP over TLS, SSH). Based on a group project from my training.
 
 ## Sommaire
